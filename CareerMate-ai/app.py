@@ -27,7 +27,26 @@ def build_agent(key):
         temperature=0 
     ) 
   
-    job_df = pd.read_csv("jobs.csv", encoding="utf-8-sig")
+    
+#import os
+#import pandas as pd
+
+# Get the directory where app.py is located
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
+
+# Build the correct CSV file path
+csv_path = os.path.join(BASE_DIR, "jobs.csv")
+
+# Check whether the file exists
+if not os.path.exists(csv_path):
+    raise FileNotFoundError(
+        f"jobs.csv not found. Expected location: {csv_path}"
+    )
+
+# Load the CSV file
+job_df = pd.read_csv(csv_path, encoding="utf-8-sig")
+
+    #job_df = pd.read_csv("jobs.csv", encoding="utf-8-sig")
     job_df.columns = job_df.columns.str.strip().str.lower() 
   
     @tool 
